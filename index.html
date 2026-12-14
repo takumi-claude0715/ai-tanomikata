@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIへの頼み方は、3つだけでいい。</title>
+<meta name="claude:search" content="エンブリッジ勉強会の参加者向けページ。AIへの頼み方の3つの型（逆質問・ゴールシーク・ソクラテス式）のプロンプトを、コピーボタンでそのまま使える形にまとめた当日資料。白地に黒と青のすっきりしたデザインで、スマホでも読める。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f4);--sub:light-dark(#555b66,#a9b0bc);--line:light-dark(#e4e7ee,#262c36);--blue:light-dark(#1652F0,#6b95ff);--card:light-dark(#f6f7fa,#161a22);--code:#111;--yellow:#FFE14D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Zen Kaku Gothic New",sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:#111;color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:14px;background:repeating-linear-gradient(-55deg,#1652F0 0 12px,transparent 12px 22px)}
+header .tag{display:inline-block;border:1.5px solid #fff;padding:2px 12px;font-weight:700;font-size:14px}
+header h1{font-size:clamp(34px,7vw,56px);line-height:1.15;margin:18px 0 12px;font-weight:900}
+header h1 em{font-style:normal;color:#6b95ff}
+header p{margin:0;color:#cfd5e0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:900px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,4.5vw,32px);line-height:1.3;margin:0 0 14px;font-weight:900}
+h2 small{display:block;font-size:15px;color:var(--blue);font-weight:700;margin-bottom:4px}
+h3{font-size:18px;margin:26px 0 8px}
+.lead{font-size:18px}
+.box{background:var(--card);border-radius:14px;padding:18px 20px;margin:16px 0}
+.box b{color:var(--blue)}
+.prompt{position:relative;margin:14px 0}
+.prompt pre{background:var(--code);color:#f2f2f2;border-left:8px solid #1652F0;border-radius:10px;padding:18px 18px 18px 20px;margin:0;white-space:pre-wrap;word-break:break-word;font:15px/1.7 "Zen Kaku Gothic New",sans-serif;max-height:none}
+.prompt pre.long{max-height:260px;overflow:auto}
+.prompt pre mark{background:none;color:var(--yellow)}
+.copy{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#1652F0;color:#fff;font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.copy.done{background:#111}
+ol,ul{padding-left:1.3em}
+li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0}
+.grid div{background:var(--card);border-radius:14px;padding:16px 18px}
+.grid b{display:block;font-size:18px;margin-bottom:4px}
+.cta{background:#1652F0;color:#fff;border-radius:18px;padding:26px 24px;margin-top:18px}
+.cta h3{margin-top:0;font-size:22px}
+.cta .kw{display:inline-block;background:#fff;color:#111;font-weight:900;padding:2px 12px;border-radius:6px;margin:0 4px}
+.note{font-size:14px;color:var(--sub)}
+footer{padding:36px 0 60px;font-size:14px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">エンブリッジ勉強会 ／ 2026.12.15</span>
+  <h1>AIへの頼み方は、<br><em>3つだけ</em>でいい。</h1>
+  <p>今日お見せしたプロンプトを、コピーしてそのまま使えるようにまとめました。講師：寺西 巧（株式会社メディアパートナーズ）</p>
+</div></header>
+
+<nav><div class="scroll">
+  <a href="#kihon">いちばん大事なこと</a><a href="#anzen">安全に使う</a><a href="#gyaku">① 逆質問</a><a href="#goal">② ゴールシーク</a><a href="#socra">③ ソクラテス式</a><a href="#nou">第二の脳</a><a href="#next">次の一歩</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="kihon">
+  <h2><small>いちばん大事なこと</small>AIには「今の状況」と「理想の状態」を渡す</h2>
+  <p class="lead">AIの仕事は、「今の状況」と「理想の状態」の間を埋めることです。理想（こうしてほしい）だけを書くと、AIは状況を知らないまま、当たり障りのない答えを返しがちです。</p>
+  <div class="box">たとえば「お客様向けの勉強会の案内文を作って」ではなく、<b>誰に・いつ・何のために</b>を書く。<br>この「状況」の情報を <b>コンテキスト（文脈）</b> と言います。</div>
+  <p>それでも、毎回ぜんぶ書くのは大変です。そこで、AIに<b>質問させる</b>3つの型を使います。</p>
+  <div class="grid">
+    <div><b>① 逆質問</b>AIに先に質問させる</div>
+    <div><b>② ゴールシーク</b>目標から逆算させる</div>
+    <div><b>③ ソクラテス式</b>問いかけで考えを整理する</div>
+  </div>
+  <p class="note">3つの型は、WIZAI Bootcamp で講師の田中幸一郎が教えている型です。</p>
+</section>
+
+<section id="anzen">
+  <h2><small>安全に使う</small>まず設定を確認、そして入れないものを決める</h2>
+  <ol>
+    <li><b>最初に</b>：設定で「学習に使わせない」ようになっているかを確認します。個人向けのプランは、有料でも設定しだいで会話が学習に使われます（ChatGPTは「設定」→「データコントロール」）。</li>
+    <li><b>入れないもの</b>：お客さまの個人情報（お名前だけでなく、誰・どの会社かわかる情報も）、会社の根っこを揺るがす機密情報、契約や社内ルールで外に出せない情報。お客さまの話は「Aさん」「B社」に置き換えます。</li>
+    <li><b>迷ったら</b>：社内のルールや責任者に確認してから入れます。</li>
+  </ol>
+</section>
+
+<section id="gyaku">
+  <h2><small>① 逆質問</small>頼みたいことの最後に、この1文をつけるだけ</h2>
+  <p>1行目（黄色）を、頼みたいことに書き換えて送ってください。AIが先に質問してくるので、答えていくだけで指示が具体的になります。</p>
+  <div class="prompt"><pre id="p1"><mark>顧客管理の表を作りたい</mark>
+最高の回答を行うために必要な情報があれば回答を生成する前にどんな些細なことでも必ず質問してください。</pre><button class="copy" data-t="p1">コピーする</button></div>
+  <p class="note">AIが質問せずに答えを出したら、「先に質問をしてください」と送れば戻ります。</p>
+
+  <h3>おまけ：出てきた答えを磨く</h3>
+  <p>「もっと良くして」ではなく、60点と伝えて直させます。2〜3回を目安に切り上げ、最後は自分で判断します。</p>
+  <div class="prompt"><pre id="p2">ありがとうございます。では、この出力を60点とします。これを60点とした時に100点とはどのようなものですか？ 100点にするために足りないものを列挙した後に、100点の答えを生成してください</pre><button class="copy" data-t="p2">コピーする</button></div>
+</section>
+
+<section id="goal">
+  <h2><small>② ゴールシーク</small>ゴールを1行書くと、AからZまで逆算して手順を出す</h2>
+  <p>書き換えるのは <b>Goal=</b> の直後の目標の文（黄色）だけです。「F(」から後ろは消さずに残してください。「いつまでに・誰が・どれくらい」を入れるほど具体的になります。</p>
+  <div class="prompt"><pre id="p3">Goal=<mark>2027年1月から、月末の経費精算で慌てない状態にする</mark> F(Achieve goal for Using step-back question)=A to Z=∫F(step)=Result lang:日本語</pre><button class="copy" data-t="p3">コピーする</button></div>
+  <p>出てきた手順の中に「どうやればいいかわからない」ものがあれば、それをもう一度 Goal= に入れて送ります。実行できる内容かどうかは、最後に自分で確かめてください。</p>
+
+  <h3>最後に「やることリスト」の表にする</h3>
+  <p>同じチャットに続けて送ると、スプレッドシートに貼れる表（WBS＝やることを大・中・小の段に分けた一覧表）になります。</p>
+  <div class="prompt"><pre id="p4">このチャットで出てきた内容を、3段階構造のWBS形式で整理し、スプレッドシートに貼れる表の形で出力してください。私が迷わず、すぐ行動に移せるように、具体的に書いてください。</pre><button class="copy" data-t="p4">コピーする</button></div>
+</section>
+
+<section id="socra">
+  <h2><small>③ ソクラテス式</small>ぼんやりしていることを、1問ずつ聞いてもらって整理する</h2>
+  <ol>
+    <li>下の文をコピーして、新しいチャットに貼る</li>
+    <li><mark>〇〇</mark>のところを、いま迷っていることに書き換えて送る</li>
+    <li>AIの質問に1つずつ答える（マイクで話してもOK）</li>
+    <li>最後に「まとめて」と送ると、整理されて出てくる</li>
+  </ol>
+  <div class="prompt"><pre id="p5">これから「<mark>〇〇</mark>」について考えを整理したいです。ソクラテスのように、1回に1つだけ質問して、私の考えを深めてください。答えを先に言わず、問いかけで進めてください。私が「まとめて」と送ったら、わかったことと、まだ決まっていないことを箇条書きで整理してください。</pre><button class="copy" data-t="p5">コピーする</button></div>
+  <p>たとえば〇〇は「<mark>新しいサービスを始めるか迷っている</mark>」のように書きます。</p>
+  <p class="note">一度に何問も聞いてきたら「1問ずつ聞いてください」と送れば戻ります。WIZAI Bootcamp では、もっと細かく設定した版を使います。</p>
+</section>
+
+<section id="nou">
+  <h2><small>第二の脳</small>決めたこと・直したことを残して、AIに読ませる</h2>
+  <p>3つの型を使っても、決めたことや直したことが散らばったままだと、次の日にまた一から説明することになります。そこで、仕事の記録をためてAIに読ませるしくみを「第二の脳」と呼んでいます。</p>
+  <div class="grid">
+    <div><b>1. 残す</b>商談で決めたこと、自社のルール、仕事の進め方を書き残す</div>
+    <div><b>2. 読ませる</b>仕事を頼む前に、AIに記録を読ませる</div>
+    <div><b>3. 直しを残す</b>AIの答えを直したら、その理由も残す</div>
+  </div>
+  <p>読ませて使い続けるほど、自社の事情をふまえた答えが返りやすくなります。</p>
+</section>
+
+<section id="next">
+  <h2><small>次の一歩</small>今日の型を、自社に合わせて使い続けるには</h2>
+  <div class="cta">
+    <h3>WIZAI Bootcamp</h3>
+    <p>「第二の脳」の土台を一緒につくる講座です。講師は、延べ7,000名以上のAI活用を指導してきた、WIZAI代表講師の田中幸一郎。<br>興味がある方は、寺西に個別LINEで<span class="kw">Bootcamp</span>とだけお送りください。次回の日程と受講料をご案内します。</p>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <b>個別相談（30分・オンライン）</b><br>自社での使い道を相談したい方は、寺西に個別LINEで「相談希望」とだけお送りください。私が毎日使っている画面をお見せしながら、一緒に整理します。
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">エンブリッジ勉強会「AIへの頼み方は、3つだけでいい」2026年12月15日 ／ 講師 寺西 巧（株式会社メディアパートナーズ）<br>プロンプトの型：WIZAI Bootcamp 講師 田中幸一郎</div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.t).innerText;
+      const label = b.textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'コピーしました'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.t)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '選択しました。長押し／Ctrl+Cでコピー'; }
+      b.classList.add('done');
+      setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 2200);
+    });
+  }
+}
+</script>
+</body>
+</html>
